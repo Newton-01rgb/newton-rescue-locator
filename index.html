@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rescue Location Sharing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="font-family:Arial;text-align:center;padding:30px">
+<h2>Rescue Location Sharing</h2>
+<p>If you are lost, you can voluntarily share your
+GPS coordinates with your rescuer.</p>
+<button onclick="locate()" style="padding:15px">
+SHARE MY LOCATION
+</button>
+<p id="status"></p>
+
+<script>
+function locate() {
+  const status = document.getElementById("status");
+  if (!navigator.geolocation) {
+    status.innerText = "GPS is not supported.";
+    return;
+  }
+
+  status.innerText = "Requesting GPS permission...";
+
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      const accuracy = position.coords.accuracy;
+
+      const maps = "https://maps.google.com/?q=" + lat + "," + lon;
+      const message = "I need help. My coordinates are: "
+        + lat + ", " + lon
+        + ". Accuracy: " + accuracy + " metres. "
+        + maps;
+
+      status.innerHTML =
+        '<a href="' + maps + '">View my location on Google Maps</a>';
+
+      window.open(
+        "https://wa.me/0798114032?text="
+        + encodeURIComponent(message), "_blank"
+      );
+    },
+    function(error) {
+      status.innerText = "Location unavailable. Please enable GPS.";
+    },
+    {enableHighAccuracy:true, timeout:30000}
+  );
+}
+</script>
+</body>
+</html>
